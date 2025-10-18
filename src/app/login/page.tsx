@@ -37,27 +37,22 @@ export default function LoginPage() {
     setIsLoading(true);
     // Mock API call
     setTimeout(() => {
-      try {
-        // In a real app, you'd validate the password too.
-        // Here, we just log in if the email is our mock user's email.
-        if (data.email.toLowerCase() === 'siti.aisyah@example.com') {
-          login(data.email);
-          toast({
-            title: 'Login Successful',
-            description: 'Welcome back!',
-          });
+        const loginSuccess = login(data.email, data.password);
+        
+        if (loginSuccess) {
+            toast({
+                title: 'Login Successful',
+                description: 'Welcome back!',
+            });
         } else {
-          throw new Error('Invalid credentials');
+            toast({
+                variant: 'destructive',
+                title: 'Login Failed',
+                description: 'Invalid email or password. Please try again.',
+            });
         }
-      } catch (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Invalid email or password. Please try again.',
-        });
         setIsLoading(false);
-      }
-    }, 1000);
+    }, 500);
   };
 
   return (

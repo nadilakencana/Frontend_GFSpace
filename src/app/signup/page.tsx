@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/useAuth';
 
 const signupSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -24,6 +25,7 @@ type SignupFormValues = z.infer<typeof signupSchema>;
 export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { signup } = useAuth();
   const [isLoading, setIsLoading] = React.useState(false);
 
   const form = useForm<SignupFormValues>({
@@ -39,14 +41,23 @@ export default function SignupPage() {
     setIsLoading(true);
     // Mock API call for signup
     setTimeout(() => {
-      console.log('Signed up with:', data);
-      toast({
-        title: 'Account Created!',
-        description: 'You can now log in with your credentials.',
-      });
-      router.push('/login');
+      const success = signup(data);
+
+      if (success) {
+        toast({
+          title: 'Account Created!',
+          description: 'You can now log in with your credentials.',
+        });
+        router.push('/login');
+      } else {
+        toast({
+            variant: 'destructive',
+            title: 'Signup Failed',
+            description: 'An account with this email already exists.',
+        });
+      }
       setIsLoading(false);
-    }, 1500);
+    }, 1000);
   };
 
   return (

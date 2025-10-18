@@ -3,24 +3,32 @@
 import { User } from "@/lib/data";
 import { useRouter } from "next/navigation";
 import React, { createContext, useState, ReactNode, useEffect } from "react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || '';
+
 
 // Data pengguna lokal untuk pengujian
 const localUsers: User[] = [
-  { id: '1', name: 'Siti Aisyah', email: 'siti.aisyah@example.com', avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8fHwxNzYwNzMyMjUzfDA&ixlib=rb-4.1.0&q=80&w=1080' },
-  { id: '2', name: 'Alex Johnson', email: 'alex.j@example.com', avatarUrl: 'https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA3MzA4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080' },
+  { id: '1', name: 'Siti Aisyah', email: 'siti.aisyah@example.com', password: 'password123', avatarUrl: findImage('user-avatar-5') },
+  { id: '2', name: 'Alex Johnson', email: 'alex.j@example.com', password: 'password123', avatarUrl: findImage('user-avatar-1') },
 ];
+
+type SignupData = Omit<User, 'id' | 'avatarUrl'>;
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (email: string) => void;
+  login: (email: string, password: string) => boolean;
   logout: () => void;
+  signup: (data: SignupData) => boolean;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [users, setUsers] = useState<User[]>(localUsers);
   const router = useRouter();
 
   useEffect(() => {
@@ -31,19 +39,36 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
-  const login = (email: string) => {
+  const login = (email: string, password: string): boolean => {
     // Login tiruan menggunakan data pengguna lokal
-    const userToLogin = localUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+    const userToLogin = users.find(
+      u => u.email.toLowerCase() === email.toLowerCase() && u.password === password
+    );
     
     if (userToLogin) {
       setUser(userToLogin);
       localStorage.setItem("ruangku_user", JSON.stringify(userToLogin));
       router.push("/profile");
-    } else {
-        // Jika Anda ingin menangani login yang gagal, Anda dapat melakukannya di sini.
-        // Misalnya, dengan menampilkan pesan kesalahan.
-        // Saat ini, tidak ada yang terjadi jika email tidak cocok.
+      return true;
     }
+    return false;
+  };
+
+  const signup = (data: SignupData): boolean => {
+    const existingUser = users.find(u => u.email.toLowerCase() === data.email.toLowerCase());
+    if (existingUser) {
+        return false; // User already exists
+    }
+
+    const newUser: User = {
+        id: String(users.length + 1),
+        ...data,
+        avatarUrl: findImage('user-avatar-4') || 'https://picsum.photos/seed/10/400/400'
+    };
+
+    setUsers(prevUsers => [...prevUsers, newUser]);
+    console.log("New user added, current users:", [...users, newUser]);
+    return true;
   };
 
   const logout = () => {
@@ -53,7 +78,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );

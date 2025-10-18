@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   avatarUrl: string;
+  password?: string;
 }
 
 export interface Amenity {
@@ -54,7 +55,7 @@ const amenities: Amenity[] = [
 ];
 
 export const users: User[] = [
-  { id: '1', name: 'Siti Aisyah', email: 'siti.aisyah@example.com', avatarUrl: findImage('user-avatar-5') },
+  { id: '1', name: 'Siti Aisyah', email: 'siti.aisyah@example.com', password: 'password123', avatarUrl: findImage('user-avatar-5') },
   { id: '2', name: 'Alex Johnson', email: 'alex.j@example.com', avatarUrl: findImage('user-avatar-1') },
   { id: '3', name: 'Maria Garcia', email: 'maria.g@example.com', avatarUrl: findImage('user-avatar-2') },
   { id: '4', name: 'Sam Chen', email: 'sam.c@example.com', avatarUrl: findImage('user-avatar-3') },
