@@ -1,8 +1,14 @@
 "use client";
 
-import { User, users } from "@/lib/data";
+import { User } from "@/lib/data";
 import { useRouter } from "next/navigation";
 import React, { createContext, useState, ReactNode, useEffect } from "react";
+
+// Data pengguna lokal untuk pengujian
+const localUsers: User[] = [
+  { id: '1', name: 'Siti Aisyah', email: 'siti.aisyah@example.com', avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8fHwxNzYwNzMyMjUzfDA&ixlib=rb-4.1.0&q=80&w=1080' },
+  { id: '2', name: 'Alex Johnson', email: 'alex.j@example.com', avatarUrl: 'https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA3MzA4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080' },
+];
 
 interface AuthContextType {
   user: User | null;
@@ -18,7 +24,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    // In a real app, you'd verify a token from localStorage/cookies here
+    // Verifikasi pengguna dari localStorage
     const storedUser = localStorage.getItem("ruangku_user");
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -26,14 +32,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const login = (email: string) => {
-    // This is a mock login. In a real app, you'd call your auth API.
-    // We'll just find a user by email from our mock data.
-    // Let's use the first user as the one who can log in.
-    const userToLogin = users[0];
+    // Login tiruan menggunakan data pengguna lokal
+    const userToLogin = localUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+    
     if (userToLogin) {
       setUser(userToLogin);
       localStorage.setItem("ruangku_user", JSON.stringify(userToLogin));
       router.push("/profile");
+    } else {
+        // Jika Anda ingin menangani login yang gagal, Anda dapat melakukannya di sini.
+        // Misalnya, dengan menampilkan pesan kesalahan.
+        // Saat ini, tidak ada yang terjadi jika email tidak cocok.
     }
   };
 
