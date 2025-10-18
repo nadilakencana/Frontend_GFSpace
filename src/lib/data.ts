@@ -47,7 +47,7 @@ const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.
 
 // --- MOCK DATA ---
 
-const amenities: Amenity[] = [
+export const amenities: Amenity[] = [
   { id: '1', name: 'High-speed Wi-Fi', icon: 'Wifi' },
   { id: '2', name: 'Free Coffee & Tea', icon: 'Coffee' },
   { id: '3', name: 'Projector & Screen', icon: 'Presentation' },
@@ -56,7 +56,7 @@ const amenities: Amenity[] = [
 
 export const users: User[] = [
   { id: '1', name: 'Siti Aisyah', email: 'siti.aisyah@example.com', password: 'password123', avatarUrl: findImage('user-avatar-5') },
-  { id: '2', name: 'Alex Johnson', email: 'alex.j@example.com', avatarUrl: findImage('user-avatar-1') },
+  { id: '2', name: 'Alex Johnson', email: 'alex.j@example.com', password: 'password123', avatarUrl: findImage('user-avatar-1') },
   { id: '3', name: 'Maria Garcia', email: 'maria.g@example.com', avatarUrl: findImage('user-avatar-2') },
   { id: '4', name: 'Sam Chen', email: 'sam.c@example.com', avatarUrl: findImage('user-avatar-3') },
 ];

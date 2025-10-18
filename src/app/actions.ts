@@ -5,12 +5,14 @@ import {
   RoomRecommendationInput,
   RoomRecommendationOutput,
 } from '@/ai/flows/ai-room-recommendation';
+import { getRooms } from '@/lib/data';
 
 export async function getAiRoomRecommendation(
-  input: RoomRecommendationInput
+  input: Omit<RoomRecommendationInput, 'rooms'>
 ): Promise<{ success: true; data: RoomRecommendationOutput } | { success: false; error: string }> {
   try {
-    const result = await roomRecommendation(input);
+    const rooms = await getRooms();
+    const result = await roomRecommendation({ ...input, rooms });
     return { success: true, data: result };
   } catch (error) {
     console.error('AI recommendation error:', error);

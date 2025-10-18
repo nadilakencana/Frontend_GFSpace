@@ -33,11 +33,23 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     // Verifikasi pengguna dari localStorage
+    const storedUsers = localStorage.getItem("ruangku_users");
+    if (storedUsers) {
+      setUsers(JSON.parse(storedUsers));
+    } else {
+      localStorage.setItem("ruangku_users", JSON.stringify(localUsers));
+    }
+
     const storedUser = localStorage.getItem("ruangku_user");
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
   }, []);
+
+  useEffect(() => {
+    // Simpan data pengguna ke localStorage setiap kali berubah
+    localStorage.setItem("ruangku_users", JSON.stringify(users));
+  }, [users]);
 
   const login = (email: string, password: string): boolean => {
     // Login tiruan menggunakan data pengguna lokal
