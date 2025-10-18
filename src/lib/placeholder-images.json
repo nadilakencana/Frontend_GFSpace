@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "conference-room-1",
+      "description": "Spacious modern conference room with a large table and city view.",
+      "imageUrl": "https://images.unsplash.com/photo-1571624436279-b272aff752b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb25mZXJlbmNlJTIwcm9vbXxlbnwwfHx8fDE3NjA3NTM3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "conference room"
+    },
+    {
+      "id": "conference-room-2",
+      "description": "Executive boardroom with advanced presentation equipment.",
+      "imageUrl": "https://images.unsplash.com/photo-1613186145425-5bb4eca455d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxib2FyZHJvb20lMjBtZWV0aW5nfGVufDB8fHx8MTc2MDczNDE0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boardroom meeting"
+    },
+    {
+      "id": "small-meeting-room-1",
+      "description": "Cozy meeting space perfect for small teams and interviews.",
+      "imageUrl": "https://images.unsplash.com/photo-1626108862021-d6a7af6521b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzbWFsbCUyMG1lZXRpbmd8ZW58MHx8fHwxNzYwNzU5MzEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "small meeting"
+    },
+    {
+      "id": "small-meeting-room-2",
+      "description": "Bright and airy huddle room for quick catch-ups.",
+      "imageUrl": "https://images.unsplash.com/photo-1578225328621-b5b724300e0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxodWRkbGUlMjByb29tfGVufDB8fHx8MTc2MDc1OTMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "huddle room"
+    },
+    {
+      "id": "open-space-1",
+      "description": "Collaborative open-plan workspace with flexible seating.",
+      "imageUrl": "https://images.unsplash.com/photo-1577412647305-991150c7d163?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvcGVuJTIwb2ZmaWNlfGVufDB8fHx8MTc2MDc1OTMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "open office"
+    },
+    {
+      "id": "private-office-1",
+      "description": "Quiet and focused private office for individual work.",
+      "imageUrl": "https://images.unsplash.com/photo-1581374820583-317d45555a82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcml2YXRlJTIwb2ZmaWNlfGVufDB8fHx8MTc2MDc1OTMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "private office"
+    },
+    {
+      "id": "event-space-1",
+      "description": "Large, versatile event space for workshops and presentations.",
+      "imageUrl": "https://images.unsplash.com/photo-1630484174637-afe79ce8990a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxldmVudCUyMHNwYWNlfGVufDB8fHx8MTc2MDc1OTMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event space"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for Alex Johnson.",
+      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA3MzA4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar for Maria Garcia.",
+      "imageUrl": "https://images.unsplash.com/photo-1610655507808-a59293f4e332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MDczMDk0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "Avatar for Sam Chen.",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA3MzA5NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "user-avatar-4",
+      "description": "Avatar for Emily White.",
+      "imageUrl": "https://images.unsplash.com/photo-1607529378676-a20456ee2f6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBzbWlsaW5nfGVufDB8fHx8MTc2MDczMTI2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "user-avatar-5",
+      "description": "Avatar for our current user.",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8fHwxNzYwNzMyMjUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile picture"
+    }
+  ]
 }
