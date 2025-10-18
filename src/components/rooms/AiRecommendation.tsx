@@ -32,7 +32,7 @@ export default function AiRecommendation() {
   const form = useForm<RecommendationFormValues>({
     resolver: zodResolver(recommendationSchema),
     defaultValues: {
-      numberOfPeople: undefined,
+      numberOfPeople: '' as any,
     },
   });
 
