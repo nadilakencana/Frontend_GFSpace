@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -20,11 +21,11 @@ interface RoomDetailsClientProps {
   initialReviews: Review[];
 }
 
-const amenityIcons = {
-  Wifi: <Wifi className="h-5 w-5 text-primary" />,
-  Coffee: <Coffee className="h-5 w-5 text-primary" />,
-  Presentation: <Presentation className="h-5 w-5 text-primary" />,
-  Users: <Users className="h-5 w-5 text-primary" />,
+const amenityIcons: Record<string, React.ReactElement> = {
+  'High-speed Wi-Fi': <Wifi className="h-5 w-5 text-primary" />,
+  'Free Coffee & Tea': <Coffee className="h-5 w-5 text-primary" />,
+  'Projector & Screen': <Presentation className="h-5 w-5 text-primary" />,
+  'Whiteboard': <Presentation className="h-5 w-5 text-primary" />,
 };
 
 const StarRating = ({ rating, totalReviews }: { rating: number, totalReviews?: number }) => (
@@ -127,14 +128,14 @@ export default function RoomDetailsClient({ room, initialReviews }: RoomDetailsC
               <div className="flex items-center gap-3">
                 <Users className="h-8 w-8 text-primary" />
                 <div>
-                  <p className="text-sm text-muted-foreground">Capacity</p>
-                  <p className="font-semibold">{room.capacity} People</p>
+                  <p className="text-sm text-muted-foreground">Kapasitas</p>
+                  <p className="font-semibold">{room.capacity} Orang</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="h-8 w-8 text-primary" />
                 <div>
-                  <p className="text-sm text-muted-foreground">Location</p>
+                  <p className="text-sm text-muted-foreground">Lokasi</p>
                   <p className="font-semibold">{room.location}</p>
                 </div>
               </div>
@@ -146,11 +147,11 @@ export default function RoomDetailsClient({ room, initialReviews }: RoomDetailsC
                     <Check className="h-8 w-8 text-primary" />
                  </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Amenities</p>
+                  <p className="text-sm text-muted-foreground">Fasilitas</p>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 mt-1">
                     {room.amenities.map(amenity => (
                         <div key={amenity.id} className="flex items-center gap-2">
-                            {React.cloneElement(amenityIcons[amenity.icon], { className: "h-4 w-4 text-muted-foreground"})}
+                            {React.cloneElement(amenityIcons[amenity.name] || <Wifi className="h-5 w-5 text-primary" />, { className: "h-4 w-4 text-muted-foreground"})}
                             <span className="text-sm font-medium">{amenity.name}</span>
                         </div>
                     ))}
@@ -163,10 +164,10 @@ export default function RoomDetailsClient({ room, initialReviews }: RoomDetailsC
           <Card>
             <CardContent className="p-6 flex items-center justify-between">
                 <div>
-                    <p className="text-sm text-muted-foreground">Price</p>
-                    <p className="text-2xl font-bold font-headline">Rp{room.pricePerHour.toLocaleString('id-ID')}<span className="text-sm font-body font-normal text-muted-foreground">/hour</span></p>
+                    <p className="text-sm text-muted-foreground">Harga</p>
+                    <p className="text-2xl font-bold font-headline">Rp{room.pricePerHour.toLocaleString('id-ID')}<span className="text-sm font-body font-normal text-muted-foreground">/jam</span></p>
                 </div>
-                <Button size="lg" onClick={handleBookNow}>Book Now</Button>
+                <Button size="lg" onClick={handleBookNow}>Pesan Sekarang</Button>
             </CardContent>
           </Card>
 
@@ -176,13 +177,13 @@ export default function RoomDetailsClient({ room, initialReviews }: RoomDetailsC
       <div className="mt-12">
         <Tabs defaultValue="reviews">
           <TabsList className="grid w-full grid-cols-2 md:w-[400px]">
-            <TabsTrigger value="reviews">Reviews</TabsTrigger>
-            <TabsTrigger value="schedule">Schedule</TabsTrigger>
+            <TabsTrigger value="reviews">Ulasan</TabsTrigger>
+            <TabsTrigger value="schedule">Jadwal</TabsTrigger>
           </TabsList>
           <TabsContent value="reviews">
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline">Guest Reviews</CardTitle>
+                <CardTitle className="font-headline">Ulasan Tamu</CardTitle>
               </CardHeader>
               <CardContent>
                 {isAuthenticated && <ReviewForm roomId={room.id} onReviewSubmitted={handleNewReview} />}
@@ -190,19 +191,19 @@ export default function RoomDetailsClient({ room, initialReviews }: RoomDetailsC
                     <div>
                         {reviews.map(review => <ReviewCard key={review.id} review={review} />)}
                     </div>
-                ) : <p className="text-muted-foreground py-8 text-center">No reviews yet. Be the first to leave one!</p>}
+                ) : <p className="text-muted-foreground py-8 text-center">Belum ada ulasan. Jadilah yang pertama memberikan ulasan!</p>}
               </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="schedule">
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline">Availability</CardTitle>
+                <CardTitle className="font-headline">Ketersediaan</CardTitle>
               </CardHeader>
               <CardContent className="text-center py-16">
                 <Calendar className="h-16 w-16 mx-auto text-muted-foreground" />
-                <p className="mt-4 text-muted-foreground">Full schedule coming soon.</p>
-                <p className="text-sm text-muted-foreground">This room is generally available. Please proceed with booking.</p>
+                <p className="mt-4 text-muted-foreground">Jadwal lengkap akan segera hadir.</p>
+                <p className="text-sm text-muted-foreground">Ruangan ini umumnya tersedia. Silakan lanjutkan pemesanan.</p>
               </CardContent>
             </Card>
           </TabsContent>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -12,9 +13,13 @@ import { Input } from '@/components/ui/input';
 import { getAiRoomRecommendation } from '@/app/actions';
 import { RoomRecommendationOutput } from '@/ai/flows/ai-room-recommendation';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Checkbox } from '../ui/checkbox';
 import { amenities as availableAmenities } from '@/lib/data';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { Checkbox } from '../ui/checkbox';
+import { cn } from '@/lib/utils';
+import { Badge } from '../ui/badge';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../ui/command';
+import { CheckIcon } from 'lucide-react';
 
 const recommendationSchema = z.object({
   numberOfPeople: z.coerce
@@ -31,14 +36,17 @@ export default function AiRecommendation() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const form = useForm<RecommendationFormValues>({
     resolver: zodResolver(recommendationSchema),
     defaultValues: {
-      numberOfPeople: '' as any,
+      numberOfPeople: 1,
       amenities: [],
     },
   });
+
+  const selectedAmenities = form.watch('amenities') || [];
 
   const onSubmit = async (data: RecommendationFormValues) => {
     setIsLoading(true);
@@ -62,101 +70,99 @@ export default function AiRecommendation() {
 
   return (
     <>
-      <Card className="max-w-2xl mx-auto bg-card/80 backdrop-blur-sm border-primary/20 shadow-lg">
-        <CardHeader className='pb-4'>
-            <div className="flex items-center gap-2">
-                <Sparkles className="h-6 w-6 text-accent"/>
-                <CardTitle className="font-headline text-xl">AI Recommendation</CardTitle>
-            </div>
-            <CardDescription>Not sure which room to pick? Let our AI help you.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="numberOfPeople"
-                render={({ field }) => (
-                  <FormItem className="flex-grow">
-                    <FormLabel>Number of People</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="Enter number of people..." {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+      <div className="max-w-3xl mx-auto">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-3 gap-2 p-2 border rounded-full bg-card shadow-lg">
+            <FormField
+              control={form.control}
+              name="numberOfPeople"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <Input 
+                      type="number" 
+                      placeholder="Jumlah orang" 
+                      className="border-none focus-visible:ring-0 focus-visible:ring-offset-0 h-12 text-base"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="pl-3" />
+                </FormItem>
+              )}
+            />
 
-              <FormField
-                control={form.control}
-                name="amenities"
-                render={() => (
-                  <FormItem>
-                    <div className="mb-4">
-                      <FormLabel className="text-base">Amenities</FormLabel>
-                       <CardDescription>Select desired amenities (optional)</CardDescription>
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                      {availableAmenities.map((item) => (
-                        <FormField
-                          key={item.id}
-                          control={form.control}
-                          name="amenities"
-                          render={({ field }) => {
-                            return (
-                              <FormItem
-                                key={item.id}
-                                className="flex flex-row items-start space-x-3 space-y-0"
-                              >
-                                <FormControl>
-                                  <Checkbox
-                                    checked={field.value?.includes(item.name)}
-                                    onCheckedChange={(checked) => {
-                                      return checked
-                                        ? field.onChange([...(field.value || []), item.name])
-                                        : field.onChange(
-                                            field.value?.filter(
-                                              (value) => value !== item.name
-                                            )
-                                          )
-                                    }}
-                                  />
-                                </FormControl>
-                                <FormLabel className="font-normal">
-                                  {item.name}
-                                </FormLabel>
-                              </FormItem>
-                            )
-                          }}
-                        />
-                      ))}
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="flex justify-end">
-                <Button type="submit" disabled={isLoading} className="bg-accent text-accent-foreground hover:bg-accent/90 w-full sm:w-auto">
-                  {isLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Bot className="h-4 w-4" />
+            <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="ghost" className="justify-start h-12 text-base font-normal text-muted-foreground w-full">
+                  Fasilitas
+                  {selectedAmenities.length > 0 && (
+                    <Badge variant="secondary" className="ml-2 rounded-full">{selectedAmenities.length}</Badge>
                   )}
-                  <span className="ml-2">Get Suggestion</span>
                 </Button>
-              </div>
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
+              </PopoverTrigger>
+              <PopoverContent className="w-[300px] p-0" align="start">
+                <FormField
+                  control={form.control}
+                  name="amenities"
+                  render={({ field }) => (
+                    <Command>
+                      <CommandInput placeholder="Cari fasilitas..." />
+                      <CommandList>
+                        <CommandEmpty>Fasilitas tidak ditemukan.</CommandEmpty>
+                        <CommandGroup>
+                          {availableAmenities.map((item) => {
+                            const isSelected = field.value?.includes(item.name);
+                            return (
+                              <CommandItem
+                                key={item.id}
+                                onSelect={() => {
+                                  if (isSelected) {
+                                    field.onChange(field.value?.filter((value) => value !== item.name));
+                                  } else {
+                                    field.onChange([...(field.value || []), item.name]);
+                                  }
+                                }}
+                              >
+                                <div
+                                  className={cn(
+                                    "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                                    isSelected
+                                      ? "bg-primary text-primary-foreground"
+                                      : "opacity-50 [&_svg]:invisible"
+                                  )}
+                                >
+                                  <CheckIcon className={cn("h-4 w-4")} />
+                                </div>
+                                <span>{item.name}</span>
+                              </CommandItem>
+                            );
+                          })}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  )}
+                />
+              </PopoverContent>
+            </Popover>
+
+            <Button type="submit" disabled={isLoading} className="bg-accent text-accent-foreground hover:bg-accent/90 h-12 rounded-full text-base">
+              {isLoading ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                <Sparkles className="h-5 w-5" />
+              )}
+              <span className="ml-2">Dapatkan Rekomendasi</span>
+            </Button>
+          </form>
+        </Form>
+      </div>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 font-headline text-2xl">
               <Sparkles className="h-6 w-6 text-primary" />
-              AI Recommendation
+              Rekomendasi AI
             </DialogTitle>
           </DialogHeader>
           {isLoading && <div className="flex justify-center py-8"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>}
@@ -168,7 +174,7 @@ export default function AiRecommendation() {
                 <p className="text-muted-foreground">{recommendation.justification}</p>
               </div>
               <DialogDescription>
-                This is an AI-generated suggestion. You can use this to guide your search for the perfect room.
+                Ini adalah saran yang dibuat oleh AI. Anda dapat menggunakan ini untuk memandu pencarian Anda untuk ruangan yang sempurna.
               </DialogDescription>
             </div>
           )}
